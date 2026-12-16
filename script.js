@@ -74,6 +74,64 @@ let organizing = false;
 
 const save = () => localStorage.setItem("myday-v3", JSON.stringify(data));
 
+// ===== SAUVEGARDE MYDAY =====
+
+const exportBackup = () => {
+  const backup = {
+    app: "MYDAY",
+    version: 1,
+    date: new Date().toISOString(),
+    data: data
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = `MYDAY-sauvegarde-${todayISO()}.json`;
+  link.click();
+
+  URL.revokeObjectURL(url);
+};
+
+const importBackup = (file) => {
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    try {
+      const backup = JSON.parse(reader.result);
+
+      if (
+        backup.app !== "MYDAY" ||
+        !backup.data ||
+        typeof backup.data !== "object"
+      ) {
+        alert("Ce fichier n'est pas une sauvegarde MYDAY valide.");
+        return;
+      }
+
+      if (!confirm("Remplacer toutes les données actuelles par cette sauvegarde ?")) {
+        return;
+      }
+
+      localStorage.setItem("myday-v3", JSON.stringify(backup.data));
+      alert("Sauvegarde importée ! MYDAY va redémarrer.");
+      location.reload();
+
+    } catch (error) {
+      alert("Impossible de lire cette sauvegarde.");
+    }
+  };
+
+  reader.readAsText(file);
+};
+
+
 const addHistory = (text, type = "info") => {
   data.history.unshift({id:uid(), date:todayISO(), text, type});
   data.history = data.history.slice(0,100);
@@ -1423,3 +1481,20 @@ $("activityDate").value = todayISO();
 $("eventDate").value = todayISO();
 
 renderAll();
+
+
+// ===== BOUTONS DE SAUVEGARDE =====
+
+document.getElementById("exportBackupBtn")?.addEventListener("click", () => {
+  exportBackup();
+});
+
+document.getElementById("importBackupInput")?.addEventListener("change", (event) => {
+  const file = event.target.files[0];
+
+  if (file) {
+    importBackup(file);
+  }
+
+  event.target.value = "";
+});

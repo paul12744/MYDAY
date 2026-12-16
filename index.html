@@ -204,7 +204,39 @@
         <div class="panel skin-panel">
           <div class="panel-title"><div><h3>Mon skin</h3><p class="muted">Choisis le personnage qui représente ton profil.</p></div></div>
           <div id="skinChoices" class="skin-choices"></div>
-        </div>
+          </div>
+
+<div class="panel backup-panel">
+  <div class="panel-title">
+    <div>
+      <h3>💾 Mes sauvegardes</h3>
+      <p class="muted">Protège toutes tes données MYDAY.</p>
+    </div>
+  </div>
+
+  <div class="backup-actions">
+    <button class="btn btn-primary" id="exportBackupBtn">
+      ↓ Exporter mes données
+    </button>
+
+    <label class="btn btn-secondary" for="importBackupInput">
+      ↑ Importer une sauvegarde
+    </label>
+
+    <input
+      type="file"
+      id="importBackupInput"
+      accept=".json,application/json"
+      hidden
+    >
+  </div>
+
+  <p class="muted">
+    Pense à exporter régulièrement tes données pour ne jamais les perdre.
+  </p>
+</div>
+
+        
         <div class="panel settings-panel">
           <h3>Personnalisation du Dashboard</h3>
           <p class="muted">Déplace les widgets et modifie leur taille depuis le mode organisation.</p>
