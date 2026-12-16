@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#8b5cf6">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#100d1c">
+  <title>MYDAY — Ton espace personnel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="dashboard">
+        <span class="brand-mark" id="brandSkin">🌙</span>
+        <span><b>MYDAY</b><small>Mon espace personnel</small></span>
+      </a>
+      <div class="nav-label">MENU PRINCIPAL</div>
+      <nav class="main-nav">
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-page="routines"><span>✓</span> Mes routines</button>
+        <button class="nav-link" data-page="calendar"><span>▦</span> Calendrier</button>
+        <button class="nav-link" data-page="stats"><span>▥</span> Statistiques</button>
+        <button class="nav-link" data-page="goals"><span>◎</span> Mes objectifs</button>
+        <button class="nav-link" data-page="shop"><span>✦</span> Boutique</button>
+        <button class="nav-link" data-page="notes"><span>✎</span> Notes personnelles</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-link" data-page="profile"><span>⚙</span> Mon profil</button>
+        <div class="profile-mini">
+          <div class="avatar" id="sidebarAvatar">M</div>
+          <div><b id="sidebarName">Mon espace</b><small>Bienvenue !</small></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu">☰</button>
+        <div><span class="eyebrow" id="todayLabel">TON ESPACE PERSONNEL</span><h1 id="pageTitle">Mon Dashboard</h1></div>
+        <div class="topbar-right"><span class="live-dot"></span><span>MYDAY V4</span></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-card">
+          <div>
+            <span class="eyebrow">TON ESPACE PERSONNEL</span>
+            <h2>Bonjour <span id="welcomeName">!</span> <span class="wave">👋</span></h2>
+            <p>Chaque petit pas compte. Organise ta journée à ton rythme.</p>
+          </div>
+          <div class="welcome-actions">
+            <div class="date-pill" id="fullDate"></div>
+          </div>
+        </div>
+
+        <div class="quick-entry panel">
+          <div><span class="eyebrow">SAISIE RAPIDE</span><h3>Ta journée en quelques secondes</h3></div>
+          <div class="quick-actions">
+            <button class="btn btn-soft" data-quick="routine">＋ Routine</button>
+            <button class="btn btn-soft" data-quick="sleep">＋ Sommeil</button>
+            <button class="btn btn-soft" data-quick="sport">＋ Sport</button>
+            <button class="btn btn-soft" data-quick="screen">＋ Temps d'écran</button>
+            <button class="btn btn-soft" data-quick="note">＋ Note</button>
+            <button class="btn btn-soft" data-quick="event">＋ Événement</button>
+          </div>
+        </div>
+
+        <div class="widget-grid" id="widgetGrid">
+          <article class="widget widget-wide" draggable="false" data-widget="overview">
+            <div class="widget-head"><div><span class="eyebrow">VUE D'ENSEMBLE</span><h3>Ta progression</h3></div><button class="icon-btn" data-detail="stats">↗</button></div>
+            <div class="overview-layout">
+              <div class="ring-wrap"><div class="progress-ring" id="dailyRing"><div><strong id="dailyPercent">0%</strong><small>aujourd'hui</small></div></div></div>
+              <div class="overview-stats">
+                <div><strong id="tasksDone">0</strong><small>Tâches terminées</small></div>
+                <div><strong id="tasksTotal">0</strong><small>Tâches prévues</small></div>
+                <div><strong id="weekPercent">0%</strong><small>Réussite cette semaine</small></div>
+              </div>
+              <div class="streak-box"><span class="flame">🔥</span><strong id="streakCount">0</strong><small>jours de série</small><span class="muted" id="streakCaption">Ta série commence ici !</span></div>
+            </div>
+          </article>
+
+          <article class="widget" draggable="false" data-widget="habits">
+            <div class="widget-head"><div><span class="eyebrow">AUJOURD'HUI</span><h3>Mes routines</h3></div><button class="text-btn" data-detail="routines">Voir plus ↗</button></div>
+            <div id="dashboardRoutines" class="mini-list"></div>
+          </article>
+          <article class="widget" draggable="false" data-widget="sleep">
+            <div class="widget-head"><div><span class="eyebrow">RÉCUPÉRATION</span><h3>Sommeil</h3></div><button class="text-btn" data-detail="sleep">Voir plus ↗</button></div>
+            <div class="metric-row"><strong id="sleepMetric">—</strong><span class="metric-icon purple">☾</span></div>
+            <p class="muted" id="sleepCaption">Ajoute ta dernière nuit</p>
+            <div class="sparkline"><canvas id="sleepMiniChart" height="74"></canvas></div>
+          </article>
+          <article class="widget" draggable="false" data-widget="sport">
+            <div class="widget-head"><div><span class="eyebrow">ACTIVITÉ</span><h3>Sport</h3></div><button class="text-btn" data-detail="sport">Voir plus ↗</button></div>
+            <div class="metric-row"><strong id="sportMetric">0 min</strong><span class="metric-icon orange">✦</span></div>
+            <p class="muted">Temps d'activité enregistré cette semaine</p>
+            <div class="sparkline"><canvas id="sportMiniChart" height="74"></canvas></div>
+          </article>
+          <article class="widget" draggable="false" data-widget="screen">
+            <div class="widget-head"><div><span class="eyebrow">ÉQUILIBRE NUMÉRIQUE</span><h3>Temps d'écran</h3></div><button class="text-btn" data-detail="screen">Voir plus ↗</button></div>
+            <div class="metric-row"><strong id="screenMetric">—</strong><span class="metric-icon pink">▣</span></div>
+            <p class="muted">Dernière durée renseignée</p>
+            <div class="sparkline"><canvas id="screenMiniChart" height="74"></canvas></div>
+          </article>
+          <article class="widget" draggable="false" data-widget="goals">
+            <div class="widget-head"><div><span class="eyebrow">CAP SUR LA SUITE</span><h3>Mes objectifs</h3></div><button class="text-btn" data-detail="goals">Voir plus ↗</button></div>
+            <div id="dashboardGoals" class="mini-list"></div>
+          </article>
+          <article class="widget widget-wide" draggable="false" data-widget="weekly">
+            <div class="widget-head"><div><span class="eyebrow">TON ÉVOLUTION</span><h3>Bilan de la semaine</h3></div><button class="text-btn" data-detail="stats">Tout voir ↗</button></div>
+            <div class="chart-area"><canvas id="weeklyChart" height="105"></canvas></div>
+          </article>
+          <article class="widget" draggable="false" data-widget="badges">
+            <div class="widget-head"><div><span class="eyebrow">TES RÉUSSITES</span><h3>Badges récents</h3></div><button class="text-btn" data-detail="stats">Voir plus ↗</button></div>
+            <div id="dashboardBadges" class="badge-row"></div>
+          </article>
+          <article class="widget" draggable="false" data-widget="notes">
+            <div class="widget-head"><div><span class="eyebrow">PENSE-BÊTE</span><h3>Notes personnelles</h3></div><button class="text-btn" data-detail="notes">Voir plus ↗</button></div>
+            <div id="dashboardNote" class="note-preview">Aucune note pour le moment.</div>
+          </article>
+        </div>
+        <p class="dashboard-hint">Astuce : retrouve la personnalisation des widgets dans Paramètres.</p>
+      </section>
+
+      <section class="page" id="page-routines">
+        <div class="section-intro"><div><span class="eyebrow">TES HABITUDES</span><h2>Mes routines</h2><p>Crée des habitudes adaptées à ton quotidien.</p></div><button class="btn btn-primary" id="addRoutineBtn">＋ Ajouter une tâche</button></div>
+        <div class="summary-strip" id="routineSummary"></div>
+        <div class="panel">
+          <div class="panel-title"><div><h3>Ma liste de tâches</h3><p class="muted">Coche une tâche quand tu l'as terminée.</p></div>
+            <select id="routineFilter" class="select"><option value="all">Toutes</option><option value="today">Aujourd'hui</option><option value="active">À faire</option><option value="done">Terminées</option></select>
+          </div>
+          <div id="routineList" class="routine-list"></div>
+        </div>
+      </section>
+
+      <section class="page" id="page-calendar">
+        <div class="section-intro"><div><span class="eyebrow">TON PLANNING</span><h2>Calendrier</h2><p>Retrouve tes événements et tes tâches planifiées.</p></div><button class="btn btn-primary" id="addEventBtn">＋ Ajouter un événement</button></div>
+        <div class="panel">
+          <div class="calendar-head"><button class="icon-btn" id="prevMonth">‹</button><h3 id="calendarMonth"></h3><button class="icon-btn" id="nextMonth">›</button><button class="btn btn-soft btn-small" id="todayMonth">Aujourd'hui</button></div>
+          <div class="calendar-grid" id="calendarGrid"></div>
+        </div>
+        <div class="panel"><div class="panel-title"><h3>Événements à venir</h3></div><div id="upcomingEvents" class="mini-list"></div></div>
+      </section>
+
+      <section class="page" id="page-stats">
+        <div class="section-intro"><div><span class="eyebrow">TES PROGRÈS</span><h2>Statistiques & bilans</h2><p>Observe tes évolutions sans te mettre la pression.</p></div><button class="btn btn-soft" id="weeklyReportBtn">✦ Bilan hebdomadaire</button></div>
+        <div class="stats-cards" id="statsCards"></div>
+        <div class="two-col">
+          <div class="panel"><div class="panel-title"><h3>Routines terminées</h3><span class="muted">7 derniers jours</span></div><canvas id="statsRoutineChart" height="180"></canvas></div>
+          <div class="panel"><div class="panel-title"><h3>Répartition des activités</h3></div><canvas id="statsActivityChart" height="180"></canvas></div>
+        </div>
+        <div class="panel"><div class="panel-title"><h3>Historique récent</h3></div><div id="historyList" class="history-list"></div></div>
+        <div class="panel"><div class="panel-title"><h3>Collection de badges</h3></div><div id="allBadges" class="badge-collection"></div></div>
+      </section>
+
+      <section class="page" id="page-goals">
+        <div class="section-intro"><div><span class="eyebrow">TES PROJETS</span><h2>Mes objectifs</h2><p>Avance étape par étape vers ce qui compte pour toi.</p></div><button class="btn btn-primary" id="addGoalBtn">＋ Nouvel objectif</button></div>
+        <div id="goalList" class="goal-grid"></div>
+      </section>
+
+      <section class="page" id="page-shop">
+        <div class="section-intro"><div><span class="eyebrow">TES RÉCOMPENSES</span><h2>Boutique MYDAY</h2><p>Gagne des points en avançant dans tes tâches et échange-les contre des récompenses virtuelles.</p></div></div>
+        <div class="shop-wallet panel">
+          <div><span class="eyebrow">TON PORTE-MONNAIE</span><strong id="shopPoints">0</strong><small>points disponibles</small></div>
+          <div><span class="eyebrow">TON NIVEAU</span><strong id="shopLevel">Niveau 1</strong><small id="shopXP">0 / 100 XP</small></div>
+          <div><span class="eyebrow">PROTECTIONS</span><strong id="shieldCount">0</strong><small>gel(s) de série</small></div>
+        </div>
+        <div class="shop-how panel">
+          <h3>Comment gagner des points ?</h3>
+          <div class="reward-rules">
+            <span>✓ Tâche terminée <b>+5 pts</b></span>
+            <span>🌟 Journée à 100 % <b>+25 pts</b></span>
+            <span>🏆 Bilan hebdomadaire réussi <b>+50 pts</b></span>
+          </div>
+          <p class="muted">Les récompenses quotidiennes et hebdomadaires ne sont attribuées qu'une seule fois par période.</p>
+        </div>
+        <div class="shop-section"><div class="panel-title"><h3>Skins à débloquer</h3></div><div id="shopItems" class="shop-grid"></div></div>
+        <div class="shop-section panel"><h3>Objets spéciaux</h3><div id="shopSpecials" class="shop-grid"></div></div>
+      </section>
+
+      <section class="page" id="page-notes">
+        <div class="section-intro"><div><span class="eyebrow">TON CARNET</span><h2>Notes personnelles</h2><p>Garde tes idées, rappels et pensées au même endroit.</p></div></div>
+        <div class="note-editor panel">
+          <input id="noteTitle" class="field" placeholder="Titre de la note">
+          <textarea id="noteText" class="field" rows="4" placeholder="Écris ce que tu veux garder en tête..."></textarea>
+          <div class="form-actions"><span class="muted" id="noteStatus">Tes notes restent privées sur cet appareil.</span><button class="btn btn-primary" id="saveNoteBtn">Enregistrer la note</button></div>
+        </div>
+        <div id="notesList" class="notes-grid"></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="section-intro"><div><span class="eyebrow">PERSONNALISATION</span><h2>Mon profil</h2><p>Quelques réglages simples pour ton espace.</p></div></div>
+        <div class="panel profile-panel">
+          <form id="profileForm" class="form-stack">
+            <label>Ton pseudo<input id="profileName" class="field" maxlength="24" placeholder="Ton pseudo"></label>
+            <label>Couleur principale<select id="accentColor" class="field"><option value="violet">Violet</option><option value="pink">Rose violet</option><option value="blue">Bleu violet</option></select></label>
+            <button class="btn btn-primary">Enregistrer les modifications</button>
+          </form>
+        </div>
+        <div class="panel skin-panel">
+          <div class="panel-title"><div><h3>Mon skin</h3><p class="muted">Choisis le personnage qui représente ton profil.</p></div></div>
+          <div id="skinChoices" class="skin-choices"></div>
+        </div>
+        <div class="panel settings-panel">
+          <h3>Personnalisation du Dashboard</h3>
+          <p class="muted">Déplace les widgets et modifie leur taille depuis le mode organisation.</p>
+          <button class="btn btn-light" id="customizeBtn">↔ Organiser les widgets</button>
+          <div class="widget-toolbar hidden" id="widgetToolbar">
+            <span>Mode organisation activé : glisse les cartes pour les déplacer. Clic droit sur une carte pour changer sa taille.</span>
+            <button class="btn btn-primary btn-small" id="doneOrganizing">Terminer</button>
+          </div>
+        </div>
+        <div class="panel"><h3>Mes données</h3><p class="muted">Tes informations sont enregistrées localement dans ce navigateur.</p>
+          <div class="form-actions">
+            <button class="btn btn-soft" id="exportData">↓ Exporter mes données</button>
+            <label class="btn btn-soft file-label">Importer une sauvegarde<input type="file" id="importData" accept="application/json" hidden></label>
+            <button class="btn btn-danger" id="resetData">Réinitialiser MYDAY</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="page detail-page" id="page-detail">
+        <button class="back-link" id="backFromDetail">← Retour au Dashboard</button>
+        <div id="detailContent"></div>
+      </section>
+      <footer>MYDAY · Ton organisation, à ton rythme.</footer>
+    </main>
+  </div>
+
+  <dialog id="routineDialog" class="dialog">
+    <form id="routineForm" class="form-stack">
+      <div class="dialog-head"><div><span class="eyebrow">NOUVELLE HABITUDE</span><h2 id="routineDialogTitle">Ajouter une tâche</h2></div><button type="button" class="icon-btn" data-close="routineDialog">×</button></div>
+      <input type="hidden" id="routineId">
+      <label>Nom de la tâche<input id="routineName" class="field" required maxlength="60" placeholder="Ex. Lire 15 minutes"></label>
+      <div class="form-row">
+        <label>Catégorie<select id="routineCategory" class="field"><option>Personnel</option><option>Sport</option><option>École</option><option>Bien-être</option><option>Autre</option></select></label>
+        <label>Importance<select id="routineImportance" class="field"><option value="low">Faible</option><option value="medium" selected>Moyenne</option><option value="high">Élevée</option></select></label>
+      </div>
+      <div class="form-row">
+        <label>Répétition<select id="routineRepeat" class="field"><option value="none">Aucune</option><option value="daily">Tous les jours</option><option value="weekdays">Du lundi au vendredi</option><option value="weekly">Chaque semaine</option></select></label>
+        <label>Heure (facultatif)<input id="routineTime" type="time" class="field"></label>
+      </div>
+      <label>Jour prévu<input id="routineDate" type="date" class="field"></label>
+      <div class="form-actions"><button type="button" class="btn btn-soft" data-close="routineDialog">Annuler</button><button class="btn btn-primary">Enregistrer</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="sleepDialog" class="dialog">
+    <form id="sleepForm" class="form-stack">
+      <div class="dialog-head"><div><span class="eyebrow">RÉCUPÉRATION</span><h2>Enregistrer mon sommeil</h2></div><button type="button" class="icon-btn" data-close="sleepDialog">×</button></div>
+      <label>Date<input id="sleepDate" type="date" class="field" required></label>
+      <label>Durée (heures)<input id="sleepHoursInput" type="number" min="0" max="24" step="0.25" class="field" required placeholder="Ex. 8.5"></label>
+      <label>Comment était ta nuit ?<select id="sleepQuality" class="field"><option value="3">Bonne</option><option value="2">Correcte</option><option value="1">Difficile</option></select></label>
+      <div class="form-actions"><button type="button" class="btn btn-soft" data-close="sleepDialog">Annuler</button><button class="btn btn-primary">Enregistrer</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="activityDialog" class="dialog">
+    <form id="activityForm" class="form-stack">
+      <div class="dialog-head"><div><span class="eyebrow">ACTIVITÉ</span><h2 id="activityDialogTitle">Enregistrer une activité</h2></div><button type="button" class="icon-btn" data-close="activityDialog">×</button></div>
+      <input type="hidden" id="activityType">
+      <label>Date<input id="activityDate" type="date" class="field" required></label>
+      <label>Durée (minutes)<input id="activityMinutes" type="number" min="1" max="1440" class="field" required placeholder="Ex. 60"></label>
+      <label>Activité / précision<input id="activityLabel" class="field" maxlength="60" placeholder="Facultatif"></label>
+      <div class="form-actions"><button type="button" class="btn btn-soft" data-close="activityDialog">Annuler</button><button class="btn btn-primary">Enregistrer</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="eventDialog" class="dialog">
+    <form id="eventForm" class="form-stack">
+      <div class="dialog-head"><div><span class="eyebrow">PLANNING</span><h2>Nouvel événement</h2></div><button type="button" class="icon-btn" data-close="eventDialog">×</button></div>
+      <label>Nom<input id="eventTitle" class="field" required maxlength="70" placeholder="Ex. Entraînement"></label>
+      <div class="form-row"><label>Date<input id="eventDate" type="date" class="field" required></label><label>Heure<input id="eventTime" type="time" class="field"></label></div>
+      <label>Catégorie<select id="eventCategory" class="field"><option>Personnel</option><option>Sport</option><option>École</option><option>Autre</option></select></label>
+      <div class="form-actions"><button type="button" class="btn btn-soft" data-close="eventDialog">Annuler</button><button class="btn btn-primary">Enregistrer</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="goalDialog" class="dialog">
+    <form id="goalForm" class="form-stack">
+      <div class="dialog-head"><div><span class="eyebrow">NOUVEAU PROJET</span><h2>Créer un objectif</h2></div><button type="button" class="icon-btn" data-close="goalDialog">×</button></div>
+      <label>Nom de l'objectif<input id="goalName" class="field" required maxlength="70" placeholder="Ex. Lire 3 livres"></label>
+      <div class="form-row"><label>Valeur cible<input id="goalTarget" type="number" min="1" class="field" required value="10"></label><label>Unité<input id="goalUnit" class="field" maxlength="20" placeholder="Ex. séances"></label></div>
+      <div class="form-actions"><button type="button" class="btn btn-soft" data-close="goalDialog">Annuler</button><button class="btn btn-primary">Créer</button></div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+  <script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js")
+        .then(() => console.log("MYDAY est prêt !"))
+        .catch((error) => console.error("Erreur :", error));
+    });
+  }
+</script>
+</body>
+</html>
