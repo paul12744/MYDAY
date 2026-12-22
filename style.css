@@ -281,28 +281,1415 @@ footer { text-align: center; color: #776a8a; font-size: 11px; padding: 38px 0 12
 .reward-rules b { color:#c6a5ff; margin-left:6px; }
 .shop-section { margin-top:22px; }
 .shop-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:13px; margin-top:14px; }
-.shop-item { background:var(--panel); border:1px solid var(--border); border-radius:15px; padding:17px; display:grid; gap:9px; }
-.shop-item .shop-art { font-size:36px; }
-.shop-item h4 { margin:0; font-size:15px; }
-.shop-item p { color:var(--muted); font-size:11px; margin:0; min-height:30px; }
-.shop-price { color:#d5b9ff; font-weight:800; font-size:13px; }
-.shop-item .btn { width:100%; }
-.shop-item.owned { border-color:#60d9ae55; }
-.calendar-dots { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
-.calendar-dot-mark { width:7px; height:7px; border-radius:50%; display:inline-block; box-shadow:0 0 7px currentColor; }
-.calendar-activity-label { display:block; font-size:9px; color:var(--muted); margin-top:5px; }
-.calendar-legend { display:flex; flex-wrap:wrap; gap:12px; margin-top:15px; color:var(--muted); font-size:11px; }
-.calendar-legend span { display:flex; align-items:center; gap:6px; }
-.calendar-day.has-completion { background:#a77aff0c; }
-.settings-panel { max-width:760px; }
-.settings-panel .widget-toolbar { margin-bottom:0; }
-@media(max-width:650px) {
-  .shop-wallet { grid-template-columns:1fr; }
-  .reward-rules { display:grid; }
-  .calendar-legend { gap:8px; }
+
+/* ===== DESIGN DES CARTES DE SKINS ===== */
+
+.shop-item {
+  position: relative;
+  background: linear-gradient(145deg, #211936, #302044);
+  border: 1px solid rgba(180, 140, 255, 0.18);
+  border-radius: 22px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+  min-height: 270px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
 }
 
-#fullDate,
-#pageTitle {
-    display: none !important;
+.shop-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(130, 80, 220, 0.18);
+}
+
+.shop-item .shop-art {
+  display: grid;
+  place-items: center;
+  min-height: 115px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #382653, #20172f);
+  font-size: 58px;
+  margin-bottom: 4px;
+}
+
+/* Fond du logo selon la rareté */
+.profile-skin-card .shop-art.rarity-commun {
+  background: linear-gradient(135deg, #777783, #b8b8c5);
+}
+
+.profile-skin-card .shop-art.rarity-rare {
+  background: linear-gradient(135deg, #1765b5, #55baff);
+}
+
+.profile-skin-card .shop-art.rarity-épique {
+  background: linear-gradient(135deg, #7133bd, #c084fc);
+}
+
+.profile-skin-card .shop-art.rarity-légendaire {
+  background: linear-gradient(135deg, #b87916, #ffdc72);
+}
+
+.shop-item h4 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.shop-item p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0;
+  min-height: 34px;
+  line-height: 1.5;
+}
+
+.shop-price {
+  color: #d5b9ff;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.shop-item .btn {
+  width: 100%;
+  border-radius: 12px;
+  padding: 11px;
+}
+
+.shop-item.owned {
+  border-color: #60d9ae88;
+}
+
+
+/* ===== COULEURS DES RARETÉS ===== */
+
+.rarity-commun {
+  background: linear-gradient(145deg, #292d3b, #41485b);
+  border-color: #8d91a5;
+}
+
+.rarity-commun .skin-rarity {
+  color: #d0d3df;
+  background: #8d91a544;
+}
+
+.rarity-rare {
+  background: linear-gradient(145deg, #142d4b, #244d75);
+  border-color: #4da8ff;
+}
+
+.rarity-rare .skin-rarity {
+  color: #80c7ff;
+  background: #258bff44;
+}
+
+.rarity-épique {
+  background: linear-gradient(145deg, #321849, #603080);
+  border-color: #bd70ff;
+}
+
+.rarity-épique .skin-rarity {
+  color: #e0b0ff;
+  background: #a855f755;
+}
+
+.rarity-légendaire {
+  background: linear-gradient(145deg, #493016, #80521d);
+  border-color: #ffbd55;
+}
+
+.rarity-légendaire .skin-rarity {
+  color: #ffda91;
+  background: #ffbd5544;
+}
+
+
+
+/* ===== NOUVEAU DESIGN DU PORTE-MONNAIE ===== */
+
+.shop-wallet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 24px 0;
+}
+
+.shop-wallet-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 22px;
+  background: linear-gradient(135deg, #211936, #30204c);
+  box-shadow: 0 8px 24px rgba(20, 10, 40, 0.16);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.shop-wallet-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(120, 70, 200, 0.2);
+}
+
+.shop-wallet-icon {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: rgba(255,255,255,0.1);
+  font-size: 28px;
+}
+
+.shop-wallet-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.shop-wallet-label {
+  color: #c4b5fd;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.shop-wallet-info strong {
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.shop-wallet-info small {
+  color: #c4b5d8;
+  font-size: 12px;
+}
+
+.shop-money {
+  background: linear-gradient(135deg, #292044, #493078);
+}
+
+.shop-level {
+  background: linear-gradient(135deg, #252044, #39336d);
+}
+
+.shop-protection {
+  background: linear-gradient(135deg, #34203e, #63334e);
+}
+
+@media (max-width: 750px) {
+  .shop-wallet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.shop-more-container {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 20px;
+}
+
+.shop-more-btn {
+  width: auto;
+  min-width: 130px;
+  padding: 9px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+}
+
+.shop-more-container {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 5px 15px;
+}
+
+.shop-more-btn {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #c4b5fd !important;
+  padding: 5px 10px !important;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  border-radius: 0 !important;
+}
+
+.shop-more-btn:hover {
+  background: transparent !important;
+  color: white !important;
+  transform: none;
+}
+
+
+/* ===== COULEUR INTÉGRALE DES CARTES ===== */
+
+.shop-item.rarity-commun {
+  background: #41485b !important;
+  border: 1px solid #aeb5c8;
+}
+
+.shop-item.rarity-rare {
+  background: #20517d !important;
+  border: 1px solid #65baff;
+}
+
+.shop-item.rarity-épique {
+  background: #633080 !important;
+  border: 1px solid #d49aff;
+}
+
+.shop-item.rarity-légendaire {
+  background: #80521d !important;
+  border: 1px solid #ffcf75;
+}
+
+/* Zone de présentation du skin */
+.shop-item .shop-art {
+  background: rgba(20, 10, 35, 0.28);
+  border-radius: 17px;
+}
+
+/* Prix et description plus lisibles */
+.shop-item p {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.shop-item .shop-price {
+  color: #ffffff;
+}
+
+/* ===== FINITIONS DES CARTES DE SKINS ===== */
+
+/* Rareté sans bandeau coloré */
+.shop-item .skin-rarity {
+  background: transparent !important;
+  padding: 3px 0;
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Boutons assortis aux cartes */
+.shop-item.rarity-commun [data-buy-skin] {
+  background: #303647;
+  border: 1px solid #aeb5c8;
+}
+
+.shop-item.rarity-rare [data-buy-skin] {
+  background: #163d60;
+  border: 1px solid #65baff;
+}
+
+.shop-item.rarity-épique [data-buy-skin] {
+  background: #4b2265;
+  border: 1px solid #d49aff;
+}
+
+.shop-item.rarity-légendaire [data-buy-skin] {
+  background: #634016;
+  border: 1px solid #ffcf75;
+}
+
+/* Effet au survol */
+.shop-item [data-buy-skin]:not(:disabled):hover {
+  filter: brightness(1.2);
+  transform: translateY(-2px);
+}
+
+
+/* ===== GEL DE SÉRIE : DESIGN GLACÉ ===== */
+
+.shop-gel-card {
+  background: linear-gradient(135deg, #102d4b, #15527a, #12334f) !important;
+  border: 1px solid #55d9ff !important;
+  border-radius: 24px;
+  padding: 24px !important;
+  box-shadow: 0 8px 30px rgba(30, 180, 255, 0.13);
+  gap: 16px !important;
+}
+
+/* Grande zone du glaçon */
+.shop-gel-card .shop-art {
+  min-height: 145px;
+  display: grid;
+  place-items: center;
+  font-size: 75px !important;
+  background: linear-gradient(135deg, #164d75, #102b49) !important;
+  border: 1px solid #54cfff44;
+  border-radius: 20px;
+}
+
+/* Titre */
+.shop-gel-card h4 {
+  font-size: 21px !important;
+  color: #e5f8ff;
+}
+
+/* Description */
+.shop-gel-card p {
+  color: #c1eaff !important;
+  font-size: 13px !important;
+}
+
+/* Prix et stock */
+.shop-gel-card .shop-price {
+  display: inline-block;
+  width: fit-content;
+  padding: 10px 15px;
+  border-radius: 12px;
+  background: #0c2945;
+  border: 1px solid #55cfff55;
+  color: #8be5ff !important;
+  font-size: 14px;
+}
+
+/* Bouton d'achat */
+.shop-gel-card [data-buy-shield] {
+  background: linear-gradient(100deg, #16a8d9, #3979ed) !important;
+  border: 1px solid #8ce8ff !important;
+  color: white;
+  border-radius: 14px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 5px 18px #159ed955;
+}
+
+.shop-gel-card [data-buy-shield]:hover {
+  filter: brightness(1.15);
+  transform: translateY(-2px);
+}
+
+
+/* ===== GEL DE SÉRIE : VERSION COMPACTE ===== */
+
+.shop-gel-card {
+  max-width: 720px;
+  margin: 10px auto;
+  padding: 18px !important;
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  gap: 8px 18px !important;
+  align-items: center;
+  background: linear-gradient(120deg, #123451, #18577a) !important;
+  border: 1px solid #55d9ff !important;
+  border-radius: 20px;
+  box-shadow: 0 6px 22px #159ed922;
+}
+
+.shop-gel-card .shop-art {
+  grid-column: 1;
+  grid-row: 1 / 6;
+  min-height: 105px;
+  font-size: 55px !important;
+  border-radius: 16px;
+  background: #0c2945 !important;
+}
+
+.shop-gel-card h4 {
+  grid-column: 2;
+  font-size: 18px !important;
+  margin: 0;
+}
+
+.shop-gel-card p {
+  grid-column: 2;
+  font-size: 12px !important;
+  min-height: 0;
+  margin: 0;
+}
+
+.shop-gel-card .shop-price {
+  grid-column: 2;
+  margin: 2px 0;
+  padding: 7px 11px;
+}
+
+.shop-gel-card [data-buy-shield] {
+  grid-column: 2;
+  padding: 10px;
+  border-radius: 11px;
+}
+
+@media (max-width: 550px) {
+  .shop-gel-card {
+    grid-template-columns: 75px minmax(0, 1fr);
+    gap: 8px 12px !important;
+    padding: 13px !important;
+  }
+
+  .shop-gel-card .shop-art {
+    min-height: 75px;
+    font-size: 42px !important;
+  }
+}
+
+
+/* ===== HARMONISATION VISUELLE DU GEL ===== */
+
+/* Icône : même style que les aperçus des skins */
+.shop-gel-card .shop-art {
+  background: #163d60 !important;
+  border: 1px solid #65baff !important;
+  border-radius: 17px;
+}
+
+/* Prix : suppression de l'encadré */
+.shop-gel-card .shop-price {
+  background: transparent !important;
+  border: none !important;
+  padding: 3px 0 !important;
+  color: white !important;
+  box-shadow: none !important;
+}
+
+/* Bouton : même style que les skins rares */
+.shop-gel-card [data-buy-shield] {
+  background: #163d60 !important;
+  border: 1px solid #65baff !important;
+  color: white !important;
+  box-shadow: none !important;
+  border-radius: 12px;
+}
+
+.shop-gel-card [data-buy-shield]:hover {
+  background: #20517d !important;
+  filter: none;
+  transform: translateY(-2px);
+}
+/* Même apparence que les aperçus des skins */
+.shop-gel-card .shop-art {
+  background: rgba(20, 10, 35, 0.28) !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 17px;
+}
+
+
+/* ===== COMMENT GAGNER DES POINTS ===== */
+
+
+/* ===== BARRE DES RÉCOMPENSES ===== */
+
+.shop-how {
+  margin: 20px 0 28px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: linear-gradient(110deg, #211936, #292044);
+  border: 1px solid rgba(180, 140, 255, 0.18);
+}
+
+.shop-how h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  color: #eee5ff;
+}
+
+.reward-rules {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.reward-rules span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 12px 8px;
+  border-radius: 13px;
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(180,140,255,0.13);
+  color: #ded5ee;
+  font-size: 12px;
+  text-align: center;
+}
+
+.reward-rules b {
+  color: #c4a0ff;
+  font-size: 14px;
+}
+
+@media (max-width: 650px) {
+  .reward-rules {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ===== ESPACE BOUTIQUE REGROUPÉ ===== */
+
+.shop-overview {
+  padding: 18px;
+  margin: 24px 0 30px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #1b172b, #241b38);
+  border: 1px solid rgba(180, 140, 255, 0.2);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.shop-overview .shop-wallet {
+  margin: 0;
+}
+
+.shop-overview .shop-how {
+  margin: 14px 0 0;
+  padding: 13px 5px 3px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid rgba(180, 140, 255, 0.14);
+  border-radius: 0;
+}
+
+.shop-overview .shop-how h3 {
+  font-size: 12px;
+  color: #a99abb;
+  margin-bottom: 10px;
+}
+
+.shop-overview .reward-rules {
+  gap: 8px;
+}
+
+.shop-overview .reward-rules span {
+  padding: 8px;
+  background: rgba(255,255,255,0.025);
+  border: none;
+  font-size: 11px;
+}
+
+.shop-overview .reward-rules b {
+  font-size: 12px;
+}
+
+
+/* Contours des cases de récompenses */
+.shop-overview .reward-rules span {
+  border: 1px solid rgba(180, 140, 255, 0.18);
+  background: rgba(255, 255, 255, 0.035);
+  border-radius: 13px;
+}
+
+/* ===== PRÉVISUALISATION DES SKINS ===== */
+
+.skin-preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(5, 3, 15, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.skin-preview {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  padding: 30px;
+  border-radius: 24px;
+  text-align: center;
+  background: linear-gradient(145deg, #211735, #352052);
+  border: 1px solid rgba(180, 130, 255, 0.4);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.5);
+  animation: skinPreviewIn 0.25s ease-out;
+}
+
+.skin-preview-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.skin-preview-art {
+  font-size: 115px;
+  margin: 25px 0;
+  filter: drop-shadow(0 0 18px rgba(190, 130, 255, 0.35));
+  animation: skinFloat 3s ease-in-out infinite;
+}
+
+@keyframes skinFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.skin-preview h2 {
+  color: white;
+  margin: 12px 0;
+}
+
+.skin-preview p {
+  color: #c9bddc;
+}
+
+.skin-preview strong {
+  display: block;
+  color: #d7b5ff;
+  font-size: 18px;
+  margin: 20px 0;
+}
+
+@keyframes skinPreviewIn {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* COULEURS DE LA FENÊTRE SELON LA RARETÉ */
+
+.skin-preview {
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.skin-preview[data-rarity="Commun"] {
+  border: 1px solid #a99abb;
+}
+
+.skin-preview[data-rarity="Rare"] {
+  border: 1px solid #55aaff;
+  box-shadow: 0 0 30px rgba(85, 170, 255, 0.18);
+}
+
+.skin-preview[data-rarity="Épique"] {
+  border: 1px solid #b66cff;
+  box-shadow: 0 0 35px rgba(182, 108, 255, 0.25);
+}
+
+.skin-preview[data-rarity="Légendaire"] {
+  border: 1px solid #ffc85c;
+  box-shadow: 0 0 40px rgba(255, 200, 92, 0.25);
+}
+
+.skin-preview .skin-rarity {
+  display: inline-block;
+  padding: 7px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: rgba(180, 130, 255, 0.15);
+  border: 1px solid currentColor;
+  margin: 8px 0;
+}
+
+.skin-preview[data-rarity="Commun"] .skin-rarity {
+  color: #c4b8d4;
+}
+
+.skin-preview[data-rarity="Rare"] .skin-rarity {
+  color: #65baff;
+}
+
+.skin-preview[data-rarity="Épique"] .skin-rarity {
+  color: #c084fc;
+}
+
+.skin-preview[data-rarity="Légendaire"] .skin-rarity {
+  color: #ffd166;
+}
+
+/* INFORMATIONS DE LA PREVISUALISATION */
+
+.skin-preview-level {
+  display: inline-block;
+  margin: 12px 0;
+  padding: 7px 15px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #d7c6f5;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.skin-preview-price {
+  margin: 12px auto 18px;
+  padding: 13px 20px;
+  width: fit-content;
+  border-radius: 14px;
+  background: rgba(180,130,255,0.12);
+  border: 1px solid rgba(180,130,255,0.35);
+  color: #e2c5ff;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.skin-preview-price.unlocked {
+  color: #8df0bd;
+  background: rgba(80,220,150,0.10);
+  border-color: rgba(80,220,150,0.35);
+}
+
+.skin-preview-locked {
+  color: #ffbd75 !important;
+  font-size: 13px;
+}
+
+.skin-preview-buy {
+  width: 100%;
+  margin-top: 5px;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* ANIMATION DE DÉBLOCAGE DES SKINS */
+
+.skin-unlock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 2, 15, 0.88);
+  backdrop-filter: blur(12px);
+  animation: unlockFadeIn 0.35s ease;
+}
+
+.skin-unlock-content {
+  text-align: center;
+  width: 100%;
+  max-width: 380px;
+  padding: 35px 25px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #211735, #382052);
+  border: 2px solid #b66cff;
+  box-shadow: 0 0 60px rgba(182, 108, 255, 0.35);
+  animation: unlockPop 0.65s cubic-bezier(.17,.89,.32,1.4);
+}
+
+.unlock-stars {
+  color: #e4c1ff;
+  font-size: 30px;
+  letter-spacing: 12px;
+  animation: unlockStars 1s ease-in-out infinite alternate;
+}
+
+.unlock-skin {
+  font-size: 110px;
+  margin: 15px 0;
+  animation: unlockSkin 1.2s ease-in-out infinite alternate;
+}
+
+.unlock-title {
+  color: #d7a5ff;
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.skin-unlock-content h2 {
+  color: white;
+  font-size: 28px;
+  margin: 12px 0;
+}
+
+.unlock-rarity {
+  display: inline-block;
+  padding: 7px 18px;
+  border-radius: 20px;
+  font-weight: 800;
+  border: 1px solid currentColor;
+  color: #c084fc;
+}
+
+.unlock-subtitle {
+  color: #c9bddc;
+  font-size: 13px;
+  margin-top: 20px;
+}
+
+.skin-unlock-content[data-rarity="Commun"] {
+  border-color: #a99abb;
+}
+
+.skin-unlock-content[data-rarity="Rare"] {
+  border-color: #55aaff;
+  box-shadow: 0 0 60px rgba(85,170,255,.35);
+}
+
+.skin-unlock-content[data-rarity="Épique"] {
+  border-color: #b66cff;
+}
+
+.skin-unlock-content[data-rarity="Légendaire"] {
+  border-color: #ffd166;
+  box-shadow: 0 0 70px rgba(255,209,102,.4);
+}
+
+.skin-unlock-content[data-rarity="Rare"] .unlock-rarity {
+  color: #65baff;
+}
+
+.skin-unlock-content[data-rarity="Épique"] .unlock-rarity {
+  color: #c084fc;
+}
+
+.skin-unlock-content[data-rarity="Légendaire"] .unlock-rarity {
+  color: #ffd166;
+}
+
+.unlock-out {
+  animation: unlockFadeOut 0.5s ease forwards;
+}
+
+@keyframes unlockFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes unlockFadeOut {
+  to { opacity: 0; }
+}
+
+@keyframes unlockPop {
+  from { opacity: 0; transform: scale(.5) rotate(-8deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+@keyframes unlockSkin {
+  from { transform: scale(.9) rotate(-5deg); }
+  to { transform: scale(1.12) rotate(5deg); }
+}
+
+@keyframes unlockStars {
+  from { opacity: .5; transform: scale(.9); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+.unlock-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  border: none;
+  background: rgba(255,255,255,0.12);
+  color: white;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.skin-unlock-content {
+  position: relative;
+}
+
+.unlock-continue {
+  display: block;
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  color: white;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.unlock-continue:hover {
+  transform: scale(1.03);
+  filter: brightness(1.15);
+}
+
+/* ===== EFFETS SKINS RARES ===== */
+
+.rarity-rare {
+  border: 1px solid #55baff;
+  box-shadow:
+    0 0 12px rgba(77, 168, 255, 0.12),
+    inset 0 0 15px rgba(77, 168, 255, 0.04);
+  transition: all 0.3s ease;
+}
+
+.rarity-rare:hover {
+  transform: translateY(-7px);
+  border-color: #8bd1ff;
+  box-shadow:
+    0 0 18px rgba(77, 168, 255, 0.35),
+    0 0 35px rgba(77, 168, 255, 0.15);
+}
+
+.rarity-rare .shop-art {
+  background: linear-gradient(135deg, #193c60, #28649a);
+  box-shadow: inset 0 0 20px rgba(85, 186, 255, 0.12);
+}
+
+.rarity-rare .skin-rarity {
+  box-shadow: 0 0 12px rgba(85, 186, 255, 0.2);
+}
+
+/* ===== EFFETS SKINS ÉPIQUES ===== */
+
+.rarity-épique {
+  border: 1px solid #bd70ff;
+  box-shadow:
+    0 0 15px rgba(189, 112, 255, 0.18),
+    inset 0 0 18px rgba(189, 112, 255, 0.06);
+  animation: epicGlow 3s ease-in-out infinite alternate;
+}
+
+.rarity-épique:hover {
+  transform: translateY(-7px) scale(1.02);
+  box-shadow:
+    0 0 22px rgba(189, 112, 255, 0.4),
+    0 0 45px rgba(189, 112, 255, 0.2);
+}
+
+.rarity-épique .shop-art {
+  background: linear-gradient(135deg, #492064, #793ba0);
+  box-shadow: inset 0 0 25px rgba(200, 130, 255, 0.15);
+}
+
+.rarity-épique .skin-rarity {
+  box-shadow: 0 0 15px rgba(189, 112, 255, 0.3);
+}
+
+@keyframes epicGlow {
+  from {
+    box-shadow: 0 0 10px rgba(189, 112, 255, 0.12);
+  }
+  to {
+    box-shadow: 0 0 22px rgba(189, 112, 255, 0.3);
+  }
+}
+
+/* ===== EFFETS SKINS LÉGENDAIRES ===== */
+
+.rarity-légendaire {
+  border: 1px solid #ffd166;
+  box-shadow:
+    0 0 18px rgba(255, 209, 102, 0.22),
+    inset 0 0 20px rgba(255, 209, 102, 0.07);
+  animation: legendaryGlow 2.5s ease-in-out infinite alternate;
+}
+
+.rarity-légendaire:hover {
+  transform: translateY(-8px) scale(1.025);
+  border-color: #ffe6a3;
+  box-shadow:
+    0 0 25px rgba(255, 209, 102, 0.5),
+    0 0 55px rgba(255, 174, 66, 0.25);
+}
+
+.rarity-légendaire .shop-art {
+  background: linear-gradient(135deg, #614016, #a36a20);
+  box-shadow: inset 0 0 28px rgba(255, 209, 102, 0.18);
+}
+
+.rarity-légendaire .skin-rarity {
+  box-shadow: 0 0 16px rgba(255, 209, 102, 0.35);
+}
+
+@keyframes legendaryGlow {
+  from {
+    box-shadow: 0 0 12px rgba(255, 209, 102, 0.15);
+  }
+  to {
+    box-shadow: 0 0 28px rgba(255, 209, 102, 0.4);
+  }
+}
+
+/* ===== EFFETS SKINS COMMUNS ===== */
+
+.rarity-commun {
+  border: 1px solid #aeb6c8;
+  box-shadow: 0 0 10px rgba(174, 182, 200, 0.08);
+  transition: all 0.3s ease;
+}
+
+.rarity-commun:hover {
+  transform: translateY(-5px);
+  border-color: #e0e6f5;
+  box-shadow: 0 0 22px rgba(190, 200, 220, 0.2);
+}
+
+.rarity-commun .shop-art {
+  background: linear-gradient(135deg, #343b4d, #505b70);
+}
+
+.rarity-commun .skin-rarity {
+  box-shadow: 0 0 10px rgba(190, 200, 220, 0.12);
+}
+
+/* ===== SKINS VERROUILLÉS ===== */
+
+.shop-item.locked {
+  filter: none;
+}
+
+.shop-item.locked .shop-art {
+  position: relative;
+  overflow: hidden;
+}
+
+.shop-item.locked .shop-art::after {
+  content: "🔒";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  background: rgba(5, 3, 12, 0.65);
+  backdrop-filter: blur(2px);
+  text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+}
+
+.shop-item.locked .shop-art span {
+  filter: brightness(0.5);
+}
+
+.shop-item.locked:hover {
+  transform: translateY(-4px);
+}
+
+.shop-item.locked .skin-rarity {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+/* ===== SKIN ÉQUIPÉ ===== */
+
+.skin-choice.selected {
+  border: 1px solid #b66cff;
+  background: linear-gradient(135deg, #302044, #43265f);
+  box-shadow: 0 0 16px rgba(182, 108, 255, 0.22);
+}
+
+.skin-choice.selected small {
+  color: #d7a5ff;
+  font-weight: 800;
+}
+
+/* ===== ANIMATION ÉQUIPEMENT DES SKINS ===== */
+
+.profile-skin-card.skin-equip-animation {
+  animation: skinEquipPulse 0.75s ease-out;
+}
+
+.profile-skin-card.rarity-commun.skin-equip-animation {
+  --skin-glow: rgba(210, 210, 225, 0.8);
+}
+
+.profile-skin-card.rarity-rare.skin-equip-animation {
+  --skin-glow: rgba(85, 170, 255, 0.9);
+}
+
+.profile-skin-card.rarity-épique.skin-equip-animation {
+  --skin-glow: rgba(182, 108, 255, 0.9);
+}
+
+.profile-skin-card.rarity-légendaire.skin-equip-animation {
+  --skin-glow: rgba(255, 209, 102, 0.95);
+}
+
+@keyframes skinEquipPulse {
+  0% {
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    transform: scale(1);
+  }
+
+  35% {
+    box-shadow:
+      0 0 18px var(--skin-glow),
+      0 0 38px var(--skin-glow);
+    transform: scale(1.045);
+  }
+
+  100% {
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+    transform: scale(1);
+  }
+}
+
+/* Supprimer le surlignage des raretés dans le profil */
+.profile-skin-card .skin-rarity {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+
+/* ===== COULEUR DU LOGO PRINCIPAL SELON LA RARETÉ ===== */
+
+.brand-mark.rarity-commun {
+  background: linear-gradient(135deg, #777783, #b8b8c5);
+  box-shadow: 0 0 14px rgba(184, 184, 197, 0.35);
+}
+
+.brand-mark.rarity-rare {
+  background: linear-gradient(135deg, #1765b5, #55baff);
+  box-shadow: 0 0 14px rgba(85, 186, 255, 0.4);
+}
+
+.brand-mark.rarity-épique {
+  background: linear-gradient(135deg, #7133bd, #c084fc);
+  box-shadow: 0 0 14px rgba(192, 132, 252, 0.4);
+}
+
+.brand-mark.rarity-légendaire {
+  background: linear-gradient(135deg, #b87916, #ffdc72);
+  box-shadow: 0 0 16px rgba(255, 220, 114, 0.45);
+}
+
+
+/* ===== NOUVEAU DESIGN COLLECTION DE SKINS ===== */
+
+.skin-collection-summary {
+  width: 100%;
+  margin-bottom: 22px;
+  padding: 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #1d172d, #29203d);
+  border: 1px solid rgba(180, 140, 255, 0.16);
+}
+
+.collection-summary-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+
+.collection-summary-title strong {
+  color: #f4edff;
+  font-size: 14px;
+}
+
+.collection-summary-title span {
+  color: #a99abb;
+  font-size: 11px;
+}
+
+.collection-rarity-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.collection-rarity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 5px;
+  border-radius: 13px;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.collection-rarity strong {
+  font-size: 21px;
+  color: white;
+}
+
+.collection-rarity span {
+  font-size: 10px;
+  font-weight: 700;
+  color: #b9aecb;
+}
+
+.collection-rarity.rarity-commun { border-color: #aeb0bd55; }
+.collection-rarity.rarity-rare { border-color: #55aaff66; }
+.collection-rarity.rarity-épique { border-color: #bd83ff66; }
+.collection-rarity.rarity-légendaire { border-color: #ffd16677; }
+
+/* Grille des skins */
+
+.skin-collection-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 16px;
+}
+
+.profile-skin-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  min-width: 0;
+  padding: 17px;
+  border-radius: 21px;
+  background: linear-gradient(145deg, #211936, #302044);
+  border: 1px solid rgba(180, 140, 255, 0.17);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.profile-skin-card:hover {
+  transform: translateY(-4px);
+}
+
+.profile-skin-art {
+  display: grid;
+  place-items: center;
+  min-height: 115px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #382653, #20172f);
+}
+
+.profile-skin-art span {
+  font-size: 59px;
+  filter: drop-shadow(0 5px 9px rgba(0,0,0,0.25));
+}
+
+.profile-skin-card.rarity-commun .profile-skin-art {
+  background: linear-gradient(135deg, #454550, #777783);
+}
+
+.profile-skin-card.rarity-rare .profile-skin-art {
+  background: linear-gradient(135deg, #123d70, #1765b5);
+}
+
+.profile-skin-card.rarity-épique .profile-skin-art {
+  background: linear-gradient(135deg, #45206f, #7133bd);
+}
+
+.profile-skin-card.rarity-légendaire .profile-skin-art {
+  background: linear-gradient(135deg, #68420e, #b87916);
+}
+
+.profile-skin-card .skin-card-info h4 {
+  margin: 5px 0 0;
+  font-size: 17px;
+}
+
+.profile-skin-card .skin-rarity {
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.profile-skin-card.rarity-commun .skin-rarity { color: #c3c3d0; }
+.profile-skin-card.rarity-rare .skin-rarity { color: #65baff; }
+.profile-skin-card.rarity-épique .skin-rarity { color: #c084fc; }
+.profile-skin-card.rarity-légendaire .skin-rarity { color: #ffd166; }
+
+.profile-skin-status {
+  color: #a99abb;
+  font-size: 11px;
+}
+
+.profile-skin-card .btn {
+  margin-top: auto;
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* Skin actuellement équipé */
+
+.profile-skin-card.profile-skin-selected {
+  border-color: #a77aff;
+  background: linear-gradient(145deg, #2c2044, #392650);
+  box-shadow: 0 0 20px rgba(167, 122, 255, 0.16);
+}
+
+.profile-skin-card.profile-skin-selected::before {
+  content: "ÉQUIPÉ";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  padding: 5px 8px;
+  border-radius: 8px;
+  background: #a77aff;
+  color: white;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+}
+
+@media (max-width: 500px) {
+  .collection-rarity-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .skin-collection-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .profile-skin-card {
+    padding: 12px;
+  }
+}
+
+
+/* ===== COMPTEUR DES RARETÉS ===== */
+
+.skin-rarity-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 15px 0 20px;
+}
+
+.rarity-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 11px 5px;
+  border-radius: 13px;
+  background: rgba(255,255,255,0.035);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.rarity-count strong {
+  font-size: 21px;
+  color: white;
+}
+
+.rarity-count span {
+  font-size: 10px;
+  font-weight: 700;
+  color: #b9aecb;
+}
+
+.rarity-count.rarity-commun { border-color: #aeb0bd66; }
+.rarity-count.rarity-rare { border-color: #55aaff77; }
+.rarity-count.rarity-épique { border-color: #bd83ff77; }
+.rarity-count.rarity-légendaire { border-color: #ffd16688; }
+
+@media (max-width: 500px) {
+  .skin-rarity-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mise en valeur du skin équipé */
+.profile-skin-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.profile-skin-card.profile-skin-selected {
+  transform: scale(1.04);
+  z-index: 2;
 }

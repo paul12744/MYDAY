@@ -74,64 +74,6 @@ let organizing = false;
 
 const save = () => localStorage.setItem("myday-v3", JSON.stringify(data));
 
-// ===== SAUVEGARDE MYDAY =====
-
-const exportBackup = () => {
-  const backup = {
-    app: "MYDAY",
-    version: 1,
-    date: new Date().toISOString(),
-    data: data
-  };
-
-  const blob = new Blob(
-    [JSON.stringify(backup, null, 2)],
-    { type: "application/json" }
-  );
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-
-  link.href = url;
-  link.download = `MYDAY-sauvegarde-${todayISO()}.json`;
-  link.click();
-
-  URL.revokeObjectURL(url);
-};
-
-const importBackup = (file) => {
-  const reader = new FileReader();
-
-  reader.onload = () => {
-    try {
-      const backup = JSON.parse(reader.result);
-
-      if (
-        backup.app !== "MYDAY" ||
-        !backup.data ||
-        typeof backup.data !== "object"
-      ) {
-        alert("Ce fichier n'est pas une sauvegarde MYDAY valide.");
-        return;
-      }
-
-      if (!confirm("Remplacer toutes les données actuelles par cette sauvegarde ?")) {
-        return;
-      }
-
-      localStorage.setItem("myday-v3", JSON.stringify(backup.data));
-      alert("Sauvegarde importée ! MYDAY va redémarrer.");
-      location.reload();
-
-    } catch (error) {
-      alert("Impossible de lire cette sauvegarde.");
-    }
-  };
-
-  reader.readAsText(file);
-};
-
-
 const addHistory = (text, type = "info") => {
   data.history.unshift({id:uid(), date:todayISO(), text, type});
   data.history = data.history.slice(0,100);
@@ -333,7 +275,20 @@ const selectedSkin = skinCatalog.find(s => s.id === data.skin) || skinCatalog[0]
 $("sidebarAvatar").textContent = selectedSkin.face;
 $("sidebarAvatar").classList.add("skin-avatar");
 
-$("brandSkin").textContent = selectedSkin.face;
+const brandSkin = $("brandSkin");
+
+brandSkin.textContent = selectedSkin.face;
+
+brandSkin.classList.remove(
+  "rarity-commun",
+  "rarity-rare",
+  "rarity-épique",
+  "rarity-légendaire"
+);
+
+brandSkin.classList.add(
+  `rarity-${selectedSkin.rarity.toLowerCase()}`
+);
 
   $("fullDate").textContent = new Date().toLocaleDateString("fr-FR",{
     weekday:"long",day:"numeric",month:"long"
@@ -522,8 +477,8 @@ function toggleRoutine(id,date=todayISO()) {
   const todayTasks = routinesForDate(date);
   if (todayTasks.length && todayTasks.every(r => isDone(r.id,date)) && !data.perfectDays.includes(date)) {
     data.perfectDays.push(date);
-    awardPoints(25, "Journée à 100 %");
-    toast("Journée parfaite : +25 points !");
+    awardPoints(15, "Journée à 100 %");
+    toast("Journée parfaite : +15 points !");
   }
   // Un gel de série peut protéger une journée manquée lorsque la série reprend.
   const previous = shiftDate(date,-1);
@@ -1377,14 +1332,111 @@ $("backFromDetail").addEventListener("click",() => go("dashboard"));
 
 /* MYDAY V4 — SKINS, BOUTIQUE ET POINTS */
 
+
 const skinCatalog = [
-  {id:"default",name:"Nova",face:"🌙",price:0,description:"Le skin violet de départ."},
-  {id:"fox",name:"Renard",face:"🦊",price:80,description:"Malin et toujours en mouvement."},
-  {id:"ghost",name:"Fantôme",face:"👻",price:120,description:"Un compagnon discret."},
-  {id:"dragon",name:"Dragon",face:"🐉",price:180,description:"Un skin légendaire."},
-  {id:"robot",name:"Robot",face:"🤖",price:220,description:"Prêt à accomplir toutes tes missions."},
-  {id:"cat",name:"Chat astral",face:"🐱",price:260,description:"Un petit compagnon venu des étoiles."}
+  // SKINS DE DÉPART
+  {
+    id: "default",
+    name: "Nova",
+    face: "🌙",
+    price: 0,
+    level: 1,
+    rarity: "Commun"
+  },
+  {
+    id: "fox",
+    name: "Renard",
+    face: "🦊",
+    price: 80,
+    level: 1,
+    rarity: "Commun"
+  },
+  {
+    id: "ghost",
+    name: "Fantôme",
+    face: "👻",
+    price: 120,
+    level: 1,
+    rarity: "Rare"
+  },
+  {
+    id: "cat",
+    name: "Chat astral",
+    face: "🐱",
+    price: 160,
+    level: 1,
+    rarity: "Rare"
+  },
+
+  // SKINS NIVEAU 2
+  {
+    id: "dragon",
+    name: "Dragon",
+    face: "🐉",
+    price: 220,
+    level: 2,
+    rarity: "Épique"
+  },
+  {
+    id: "robot",
+    name: "Robot",
+    face: "🤖",
+    price: 200,
+    level: 2,
+    rarity: "Rare"
+  },
+  {
+    id: "phoenix",
+    name: "Phénix",
+    face: "🔥",
+    price: 280,
+    level: 2,
+    rarity: "Épique"
+  },
+  {
+    id: "alien",
+    name: "Alien",
+    face: "👽",
+    price: 300,
+    level: 2,
+    rarity: "Légendaire"
+  },
+
+  // SKINS NIVEAU 3
+  {
+    id: "tiger",
+    name: "Tigre",
+    face: "🐯",
+    price: 350,
+    level: 3,
+    rarity: "Épique"
+  },
+  {
+    id: "crown",
+    name: "Roi",
+    face: "👑",
+    price: 450,
+    level: 3,
+    rarity: "Légendaire"
+  },
+  {
+    id: "diamond",
+    name: "Diamant",
+    face: "💎",
+    price: 400,
+    level: 3,
+    rarity: "Épique"
+  },
+  {
+    id: "unicorn",
+    name: "Licorne cosmique",
+    face: "🦄",
+    price: 500,
+    level: 3,
+    rarity: "Légendaire"
+  }
 ];
+
 
 function awardPoints(amount, reason) {
   data.points = Math.max(0, Number(data.points || 0) + amount);
@@ -1395,54 +1447,243 @@ function awardPoints(amount, reason) {
 function renderSkinChoices() {
   const host = $("skinChoices");
   if (!host) return;
-  host.innerHTML = skinCatalog.filter(s => data.ownedSkins.includes(s.id)).map(s => `
-    <button type="button" class="skin-choice ${data.skin===s.id?"selected":""}" data-select-skin="${s.id}">
-      <span class="skin-face">${s.face}</span><span><b>${s.name}</b><small class="muted">${data.skin===s.id?"Équipé":"Choisir ce skin"}</small></span>
-    </button>
+
+  const ownedSkins = skinCatalog
+    .filter(s => data.ownedSkins.includes(s.id))
+    .sort((a, b) => {
+      const rarityOrder = {
+        "Légendaire": 4,
+        "Épique": 3,
+        "Rare": 2,
+        "Commun": 1
+      };
+
+      return rarityOrder[b.rarity] - rarityOrder[a.rarity];
+    });
+
+
+  const summary = $("skinRaritySummary");
+
+  if (summary) {
+    const rarities = [
+      { name: "Commun", color: "commun" },
+      { name: "Rare", color: "rare" },
+      { name: "Épique", color: "épique" },
+      { name: "Légendaire", color: "légendaire" }
+    ];
+
+    summary.innerHTML = rarities.map(r => {
+      const count = ownedSkins.filter(s => s.rarity === r.name).length;
+
+      return `
+        <div class="rarity-count rarity-${r.color}">
+          <strong>${count}</strong>
+          <span>${r.name}</span>
+        </div>
+      `;
+    }).join("");
+  }
+
+
+  host.innerHTML = ownedSkins.map(s => `
+    <article class="shop-item rarity-${s.rarity.toLowerCase()} profile-skin-card
+      ${data.skin === s.id ? "profile-skin-selected" : ""}"
+      data-profile-skin="${s.id}">
+
+   <div class="shop-art">
+  <span>${s.face}</span>
+</div>
+
+      <div class="skin-card-info">
+        <span class="skin-rarity">${s.rarity}</span>
+        <h4>${s.name}</h4>
+      </div>
+
+      ${data.skin !== s.id ? `
+  <div class="profile-skin-status">
+    Dans ma collection
+  </div>
+` : ""}
+
+      ${data.skin !== s.id ? `
+  <button type="button"
+    class="btn btn-primary"
+    data-select-skin="${s.id}">
+    Équiper
+  </button>
+` : ""}
+
+    </article>
   `).join("");
 }
 
+
+
+function getShopLevel(days) {
+  if (days >= 14) {
+    return 3 + Math.floor((days - 14) / 30);
+  }
+
+  if (days >= 7) return 2;
+
+  return 1;
+}
+
+let showAllSkins = false;
+
+
 function renderShop() {
   if (!$("shopItems")) return;
+
   const points = Number(data.points || 0);
-  const level = Math.floor(Number(data.totalXP || 0) / 100) + 1;
+  const streakDays = streak();
+  const level = getShopLevel(streakDays);
+
+  let nextLevelDays;
+
+  if (level === 1) {
+    nextLevelDays = 7;
+  } else if (level === 2) {
+    nextLevelDays = 14;
+  } else {
+    nextLevelDays = 14 + (level - 2) * 30;
+  }
+
   $("shopPoints").textContent = points;
   $("shopLevel").textContent = `Niveau ${level}`;
-  $("shopXP").textContent = `${Number(data.totalXP || 0) % 100} / 100 XP`;
+
+  if (streakDays >= nextLevelDays) {
+    $("shopXP").textContent = `${streakDays} jours de série`;
+  } else {
+    $("shopXP").textContent =
+      `${streakDays} jours · ${nextLevelDays - streakDays} avant le niveau ${level + 1}`;
+  }
+
   $("shieldCount").textContent = Number(data.shields || 0);
-  $("shopItems").innerHTML = skinCatalog.filter(s => s.id !== "default").map(s => {
-    const owned = data.ownedSkins.includes(s.id);
-    return `<article class="shop-item ${owned?"owned":""}">
-      <div class="shop-art">${s.face}</div><h4>${s.name}</h4><p>${s.description}</p>
-      <span class="shop-price">${owned?"Débloqué":`✦ ${s.price} points`}</span>
-      <button class="btn ${owned?"btn-soft":"btn-primary"}" ${owned?"disabled":""} data-buy-skin="${s.id}">${owned?"Déjà obtenu":"Débloquer"}</button>
-    </article>`;
+
+    // SKINS DISPONIBLES SELON LE NIVEAU
+  const allSkins = skinCatalog.filter(s =>
+    s.id !== "default" && !data.ownedSkins.includes(s.id)
+  );
+
+  const visibleSkins = showAllSkins
+    ? allSkins
+    : allSkins.slice(0, 4);
+
+  $("shopItems").innerHTML = visibleSkins.map(s => {
+    const locked = s.level > level;
+
+    return `
+      <article class="shop-item rarity-${s.rarity.toLowerCase()} ${locked ? "locked" : ""}"
+        data-preview-skin="${s.id}"
+        style="cursor: pointer;">
+
+        <div class="shop-art">
+          <span>${s.face}</span>
+        </div>
+
+        <div class="skin-card-info">
+          <span class="skin-rarity">${s.rarity}</span>
+          <h4>${s.name}</h4>
+        </div>
+
+        <strong>✦ ${s.price} points</strong>
+
+        <button class="btn btn-primary"
+          ${locked ? "disabled" : ""}
+          data-buy-skin="${s.id}">
+          ${locked ? `🔒 Niveau ${s.level} requis` : "Acheter"}
+        </button>
+
+      </article>
+    `;
   }).join("");
+
+// BOUTON VOIR PLUS
+if (allSkins.length > 4) {
+  $("shopItems").innerHTML += `
+    <div class="shop-more-container">
+      <button class="btn btn-secondary shop-more-btn" id="showMoreSkins">
+        ${showAllSkins ? "Voir moins ↑" : "Voir plus ↓"}
+      </button>
+    </div>
+  `;
+
+  $("showMoreSkins").addEventListener("click", () => {
+    showAllSkins = !showAllSkins;
+    renderShop();
+  });
+}
+
+  // GEL DE SÉRIE
   const shieldOwned = Number(data.shields || 0);
-  $("shopSpecials").innerHTML = `<article class="shop-item">
-    <div class="shop-art">🧊</div><h4>Gel de série</h4>
+
+  $("shopSpecials").innerHTML = `<article class="shop-item shop-gel-card">
+    <div class="shop-art">🧊</div>
+    <h4>Gel de série</h4>
     <p>Protège automatiquement une journée manquée lorsque tu reprends tes routines.</p>
-    <span class="shop-price">✦ 100 points · En stock : ${shieldOwned}</span>
+    <span class="shop-price">✦ 100 points</span>
     <button class="btn btn-primary" data-buy-shield>Obtenir un gel</button>
   </article>`;
 }
 
+
+
 function buySkin(id) {
   const skin = skinCatalog.find(s => s.id === id);
   if (!skin || data.ownedSkins.includes(id)) return;
+
   if (Number(data.points || 0) < skin.price) {
     toast("Tu n'as pas encore assez de points.");
     return;
   }
+
   data.points -= skin.price;
   data.ownedSkins.push(id);
   data.skin = id;
-  addHistory(`Skin débloqué : ${skin.name}`,"reward");
+
+  addHistory(`Skin débloqué : ${skin.name}`, "reward");
+
   save();
   renderAll();
   renderShop();
   renderProfile();
+
+  showSkinUnlock(skin);
+
   toast(`${skin.name} débloqué et équipé !`);
+}
+
+function showSkinUnlock(skin) {
+  const overlay = document.createElement("div");
+  overlay.className = "skin-unlock-overlay";
+
+  overlay.innerHTML = `
+    <div class="skin-unlock-content" data-rarity="${skin.rarity}">
+      <button class="unlock-close" aria-label="Fermer">✕</button>
+
+      <div class="unlock-stars">✦ ✧ ✦</div>
+      <div class="unlock-skin">${skin.face}</div>
+      <div class="unlock-title">SKIN DÉBLOQUÉ !</div>
+      <h2>${skin.name}</h2>
+      <span class="unlock-rarity">${skin.rarity}</span>
+      <div class="unlock-subtitle">
+        Nouveau skin ajouté à ta collection !
+      </div>
+
+      <button class="unlock-continue">Continuer</button>
+    </div>
+  `;
+
+  document.body.appendChild(overlay);
+
+  overlay.querySelector(".unlock-close").onclick = () => {
+    overlay.remove();
+  };
+
+  overlay.querySelector(".unlock-continue").onclick = () => {
+    overlay.remove();
+  };
 }
 
 /* INITIALISATION */
@@ -1451,23 +1692,62 @@ setupDrag();
 
 // Actions de la boutique et sélection des skins
 document.addEventListener("click", e => {
+
+  // PRÉVISUALISATION DES SKINS
+  const preview = e.target.closest("[data-preview-skin]");
+  if (preview && !e.target.closest("button")) {
+    previewSkin(preview.dataset.previewSkin);
+    return;
+  }
+
+  // ACHAT DES SKINS
   const buy = e.target.closest("[data-buy-skin]");
-  if (buy) { buySkin(buy.dataset.buySkin); return; }
+  if (buy) {
+    buySkin(buy.dataset.buySkin);
+    return;
+  }
+
+  // ACHAT DU GEL
   if (e.target.closest("[data-buy-shield]")) {
-    if (Number(data.points || 0) < 100) { toast("Il te faut 100 points pour acheter un gel."); return; }
+    if (Number(data.points || 0) < 100) {
+      toast("Il te faut 100 points pour acheter un gel.");
+      return;
+    }
+
     data.points -= 100;
     data.shields = Number(data.shields || 0) + 1;
-    addHistory("Gel de série acheté","reward");
-    save(); renderShop(); toast("Gel de série ajouté à ton inventaire !"); return;
+    addHistory("Gel de série acheté", "reward");
+    save();
+    renderShop();
+    toast("Gel de série ajouté à ton inventaire !");
+    return;
   }
-  const choose = e.target.closest("[data-select-skin]");
-  if (choose) {
-    const id = choose.dataset.selectSkin;
-    if (data.ownedSkins.includes(id)) {
-      data.skin = id; save(); renderProfile(); renderDashboard();
-      toast("Skin équipé !");
+
+  // SÉLECTION DES SKINS
+const choose = e.target.closest("[data-select-skin]");
+if (choose) {
+  const id = choose.dataset.selectSkin;
+
+  if (data.ownedSkins.includes(id)) {
+    data.skin = id;
+    save();
+    renderProfile();
+    renderDashboard();
+
+    const card = document.querySelector(
+      `[data-profile-skin="${id}"]`
+    );
+
+    if (card) {
+      card.classList.remove("skin-equip-animation");
+      void card.offsetWidth;
+      card.classList.add("skin-equip-animation");
     }
+
+    toast("Skin équipé !");
   }
+}
+
 });
 
 document.querySelectorAll(".dialog").forEach(d => {
@@ -1482,19 +1762,60 @@ $("eventDate").value = todayISO();
 
 renderAll();
 
+function previewSkin(id) {
+  
 
-// ===== BOUTONS DE SAUVEGARDE =====
+  const skin = skinCatalog.find(s => s.id === id);
+  if (!skin) return;
 
-document.getElementById("exportBackupBtn")?.addEventListener("click", () => {
-  exportBackup();
-});
+  const level = getShopLevel(streak());
+  const owned = data.ownedSkins.includes(id);
+  const locked = skin.level > level;
 
-document.getElementById("importBackupInput")?.addEventListener("change", (event) => {
-  const file = event.target.files[0];
+  const overlay = document.createElement("div");
+  overlay.className = "skin-preview-overlay";
 
-  if (file) {
-    importBackup(file);
+ overlay.innerHTML = `
+  <div class="skin-preview">
+    <button class="skin-preview-close">✕</button>
+
+    <div class="skin-preview-art">${skin.face}</div>
+
+    <span class="skin-rarity">${skin.rarity}</span>
+
+    <h2>${skin.name}</h2>
+
+    <div class="skin-preview-level">
+      ⭐ Niveau ${skin.level}
+    </div>
+
+    <div class="skin-preview-price ${owned ? "unlocked" : ""}">
+      ${owned ? "✓ Débloqué" : `💎 ${skin.price} points`}
+    </div>
+
+    ${locked ? `<p class="skin-preview-locked">🔒 Niveau ${skin.level} requis pour acheter</p>` : ""}
+
+    ${!owned && !locked ? `
+      <button class="btn btn-primary skin-preview-buy" data-preview-buy="${skin.id}">
+        Acheter ce skin
+      </button>
+    ` : ""}
+  </div>
+`;
+
+  overlay.querySelector(".skin-preview").dataset.rarity = skin.rarity;
+  document.body.appendChild(overlay);
+
+  overlay.querySelector(".skin-preview-close").onclick = () => overlay.remove();
+  overlay.onclick = (e) => {
+    if (e.target === overlay) overlay.remove();
+  };
+
+  const buyButton = overlay.querySelector("[data-preview-buy]");
+  if (buyButton) {
+    buyButton.onclick = () => {
+      overlay.remove();
+      buySkin(id);
+    };
   }
-
-  event.target.value = "";
-});
+}
