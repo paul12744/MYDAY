@@ -1758,3 +1758,22 @@ footer { text-align: center; color: #776a8a; font-size: 11px; padding: 38px 0 12
   }
 
 }
+
+
+/* ===== TABLEAU DE BORD SUR TÉLÉPHONE ===== */
+
+@media (max-width: 600px) {
+
+  #widgetGrid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  #widgetGrid > * {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+  }
+
+}
