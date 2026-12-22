@@ -1693,3 +1693,68 @@ footer { text-align: center; color: #776a8a; font-size: 11px; padding: 38px 0 12
   transform: scale(1.04);
   z-index: 2;
 }
+
+
+/* ===== MYDAY RESPONSIVE — TÉLÉPHONE ===== */
+
+@media (max-width: 600px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .main-content {
+    width: 100%;
+    margin-left: 0;
+    padding: 16px 12px 24px;
+  }
+
+  .topbar {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .topbar h1 {
+    font-size: 23px;
+  }
+
+  .mobile-menu {
+    flex-shrink: 0;
+    padding: 9px 12px;
+  }
+
+  .welcome-card {
+    padding: 20px;
+    min-height: auto;
+    border-radius: 18px;
+  }
+
+  .welcome-card h2 {
+    font-size: 24px;
+  }
+
+  .welcome-card p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .panel,
+  .widget {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .widget-grid,
+  .two-col,
+  .goal-grid,
+  .notes-grid,
+  .detail-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .widget-wide,
+  .size-large {
+    grid-column: auto;
+  }
+
+}
